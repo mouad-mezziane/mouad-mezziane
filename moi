@@ -49,3 +49,59 @@ hold on
 step (Hbrioda , 'r')
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+% Identification BF
+G = tf(1,[27,27,9,1]);
+figure;
+step(G ,'B');
+grid on ;
+xlabel('x');
+ylabel('Y');
+title('Reponse de systeme');
+
+% strejc
+p = tf('p');
+G = 1 /(27*p^3 + 27*p^2 + 27*p + 1 );
+
+Ts = 2.9920;
+tau_s = 0;
+
+H_strejc = 1 / (1 + Ts*p)^3;
+set(H_strejc,'OutputDelay',tau_s);
+
+figure;
+hold on;
+step(G, 'b',  H_strejc , 'r');
+grid on ;
+title('s');
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
