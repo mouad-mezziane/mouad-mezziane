@@ -1,0 +1,51 @@
+t = [ 0.0 0.63 1.26 1.89 2.53 3.16 3.79 4.42 5.05 5.68 6.32 6.95 7.58 8.21 8.84 9.47 10.11];
+h= [ 0.0 0.02 0.08 0.2 0.38 0.6 0.86 1.14 1.4	1.62 1.78 1.88 1.94 1.97 1.986 1.994 1.998];
+
+figure;
+plot(t,h,'+-','LineWidth',0.5);
+grid on;
+xlabel('temps');
+ylabel('reponse');
+title('Reponse du systeme');
+
+% point dinflixion
+d1h = gradient(h,t);
+[~ , idx] = max(d1h);
+t_infl = t(idx);
+h_infl = h(idx);
+
+% tangent au point dinflexion
+pente = interp1(t,d1h,t_infl);
+cte = h_infl - pente*t_infl ;
+tngt = pente*t + cte ;
+hold on 
+plot(t,tngt,'r','LineWidth',0.1)
+axis([0 10 0 2.5])
+
+% Methode de strejc
+T1 = interp1(tngt,t,0);
+T2 = interp1(tngt,t,2) - T1 ;
+x= T1 / T2 
+
+Ts = T2 / 4.48 ;
+T1c = Ts * 1.42 ;
+tauS = T1 - T1c ;
+
+
+n=4
+p = tf('p');
+Hstrejc = 2 * exp(-tauS*p) / (1+Ts*p)^n 
+hold on
+step(Hstrejc ,'g')
+
+
+% Methode du brioda 
+tb1 = interp1(h,t,0.28*2);
+tb2 = interp1(h,t,0.40*2);
+Tb = 5.5 * (tb2 - tb1);
+taub = 2.8 * tb1 - 1.8 * tb2 ;
+Hbrioda = 2 * exp(-taub*p) / (1 + Tb*p) 
+hold on
+step (Hbrioda , 'r')
+
+
